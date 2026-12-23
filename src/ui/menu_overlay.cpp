@@ -5,8 +5,8 @@
 #include <stdio.h>
 #include <string.h>
 
-/* F_S: line_height 13 — подсказка + видимые пункты в компактном окне. */
-#define ROW_H 13
+/* F_L: line_height 23 — крупные пункты меню; подсказка остаётся F_S. */
+#define ROW_H 24
 #define HINT "UP/DN S1+ S2-"
 /* Пункты со значением N/A (не поддержано железом) — серым. */
 #define NA_COLOR "#808080 "
@@ -122,7 +122,7 @@ static void refresh(void) {
   if (ctx.sel >= ctx.offset + ctx.visible)
     ctx.offset = (uint8_t)(ctx.sel - ctx.visible + 1);
 
-  int cols = (ctx.w - 8) / FontW(F_S);
+  int cols = (ctx.w - 8) / FontW(F_L);
   char *p = ctx.rowsBuf;
   char *end = ctx.rowsBuf + sizeof(ctx.rowsBuf);
   p[0] = 0;
@@ -283,7 +283,7 @@ void MenuOverlay_Open(const MenuItem *items, uint8_t count, lv_coord_t x,
   ctx.hint = lvLabel(ctx.box, F_S, C_GRAY, 4, 1, w - 8, LV_TEXT_ALIGN_LEFT);
   if (ctx.hint)
     lv_label_set_text_static(ctx.hint, HINT);
-  ctx.rows = lvLabel(ctx.box, F_S, C_WHITE, 4, 1 + ROW_H, w - 8,
+  ctx.rows = lvLabel(ctx.box, F_L, C_WHITE, 4, 1 + ROW_H, w - 8,
                      LV_TEXT_ALIGN_LEFT);
   if (ctx.rows)
     lv_label_set_recolor(ctx.rows, true);
